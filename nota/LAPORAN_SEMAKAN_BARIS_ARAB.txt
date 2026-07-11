@@ -1,0 +1,18 @@
+LAPORAN SEMAKAN BARIS ARAB
+
+Jumlah unit: 250
+Bacaan nama huruf berbaris: 250/250
+Contoh Qurani berbaris: 250/250
+Nota penerangan bacaan: 250/250
+Ayat Al-Quran dikekalkan: 737/737
+Bentuk Qurani dikekalkan: 777/777
+Label lama “Kata sauh”: 0
+Pautan dan aset tempatan diperiksa: 7,038
+Pautan atau aset hilang: 0
+Sintaks JavaScript: lulus
+
+Kaedah:
+- Kod kata dasar dikekalkan tanpa baris kerana ia ialah susunan huruf asal.
+- Nama setiap huruf dipaparkan dengan baris lengkap.
+- Contoh bacaan dipilih daripada bentuk Qurani sebenar yang sudah berbaris dalam unit.
+- Teks ayat Al-Quran tidak diubah.

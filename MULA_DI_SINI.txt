@@ -1,0 +1,11 @@
+APLIKASI HAFALAN 250 KATA DASAR AL-QURAN
+=========================================
+
+1. Ekstrak keseluruhan fail ZIP.
+2. Jangan ubah atau asingkan folder nota, kuiz, diagram dan dokumen.
+3. Buka index.html pada folder utama menggunakan Chrome, Edge, Firefox atau Safari.
+4. Gunakan menu HAFALAN dalam setiap modul untuk kembali ke aplikasi utama atau bertukar modul.
+
+Aplikasi ini direka untuk digunakan secara luar talian.
+
+PEMBAIKAN TERKINI: Susunan kad kata dasar besar kini dibaca dari kanan ke kiri dengan huruf pertama berada di sebelah kanan.

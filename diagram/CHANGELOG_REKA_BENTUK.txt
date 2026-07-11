@@ -1,0 +1,10 @@
+REGENERASI REKA BENTUK — LUMINOUS PATH
+
+- Halaman utama baharu dengan carian, penapis julat, pilihan rawak dan fungsi sambung.
+- Gaya glassmorphism/neumorphism menggunakan palet sian elektrik, ungu amethyst dan kuning solar.
+- Navigasi terapung untuk Semantik, Ayat, Morfologi dan Bandingan.
+- Peta semantik ditukar kepada nod kad terapung yang lebih jelas dan responsif.
+- Kad ayat, aliran morfologi, jadual dan carta perbandingan dikemas kini.
+- Tetapan paparan: teks Arab besar, animasi minimum dan kontras tinggi.
+- Semua kandungan semakan ayat, nota, laporan dan 1000 fail diagram asal dikekalkan.
+- Semua fungsi beroperasi secara luar talian tanpa kebergantungan internet.

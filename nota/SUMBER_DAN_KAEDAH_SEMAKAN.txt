@@ -1,0 +1,9 @@
+SUMBER DAN KAEDAH SEMAKAN
+
+1. Teks Arab dan akar kata: Quranic Arabic Corpus morphology (data morfologi perkataan demi perkataan).
+2. Maksud Melayu: Abdullah Muhammad Basmeih, edisi teks baris demi baris yang bersumberkan Tanzil.
+3. Kaedah: setiap perkataan yang diserlahkan mesti mempunyai ROOT yang sama dengan akar unit dalam anotasi korpus.
+4. Akar lemah/hamzah menggunakan pemetaan ejaan korpus apabila berbeza daripada ejaan paparan nota.
+5. Akar yang mempunyai kurang daripada tiga ayat dipaparkan mengikut jumlah sebenar tanpa menambah ayat palsu.
+
+Nota: Untuk penerbitan rasmi institusi, semakan akhir manusia oleh guru bahasa Arab atau ahli bidang Al-Quran masih digalakkan.

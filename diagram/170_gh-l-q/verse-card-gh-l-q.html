@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Verse Card غ-ل-ق</title><style>
+
+:root{
+  --primary:#1a5f7a;
+  --secondary:#e74c3c;
+  --success:#27ae60;
+  --text:#2c3e50;
+  --muted:#617785;
+  --bg:#eef3f6;
+  --bg2:#f9fbfc;
+  --panel:#ffffff;
+  --panelSoft:#f4fbfe;
+  --panelAlt:#eef7fb;
+  --line:#d6e3ea;
+  --accent:#3498db;
+  --accentSoft:#dff3ff;
+  --shadow:0 12px 34px rgba(26,95,122,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0%, var(--bg2) 100%);font-family:"Segoe UI",Tahoma,sans-serif;color:var(--text);line-height:1.65}
+.wrap{width:min(100%,1020px);margin:auto;padding:24px}
+.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px;margin:18px 0}
+.hero{background:linear-gradient(180deg,#ffffff 0%, #f6fbfd 100%)}
+h1{margin:.1rem 0;color:var(--primary);font-size:clamp(1.7rem,3vw,2.45rem);line-height:1.25}
+h2{margin:.2rem 0 .8rem;color:var(--primary)}
+.subtitle,.muted{color:var(--muted)}
+.arabic{font-family:Arial,"Simplified Arabic","Traditional Arabic",sans-serif;direction:rtl;unicode-bidi:plaintext}
+.verse{font-size:clamp(1.75rem,3.35vw,2.35rem);text-align:center;line-height:2.05;color:#1f3440}
+.highlight{background:#ffe1dc;color:#a12316;border-radius:10px;padding:0 .27em;font-weight:900;box-shadow:inset 0 0 0 1px rgba(231,76,60,.18)}
+.rootline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.chip{display:inline-flex;align-items:center;border:1px solid #cce2ea;background:#f3fbff;color:var(--primary);border-radius:999px;padding:7px 13px;font-size:.92rem;font-weight:600}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
+.main-card{background:linear-gradient(180deg,#ffffff 0%, #f9fcfd 100%)}
+.focus{background:var(--panelAlt);border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin-top:18px}
+.ref{display:inline-flex;border:1px solid #bfe1f1;color:var(--primary);background:#f1fbff;border-radius:999px;padding:8px 13px;margin:8px auto;font-weight:600}
+.visual-wrap{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.visual-card{background:linear-gradient(180deg,#fcfeff 0%, #f1f8fb 100%);border:1px solid #d6e7ef;border-radius:20px;padding:16px;box-shadow:inset 0 1px 0 #fff}
+.memory-box{background:#fff9ee;border:1px solid #f0dfbb;border-radius:16px;padding:14px 16px}
+.memory-box .label{display:inline-block;background:#fff1cf;color:#8b6500;border-radius:999px;padding:5px 10px;font-size:.82rem;font-weight:700;margin-bottom:8px}
+.memory-box p{margin:.2rem 0;color:#6a5a2c}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid #cfe1e8;border-radius:11px;background:#f4fbfe;color:var(--primary);padding:11px 14px;min-height:44px;cursor:pointer;font-weight:750}.tab.active,.tab:hover{background:#2f8cc0;color:white;border-color:#2f8cc0}#panel{background:linear-gradient(180deg,#f8fdff 0%, #eef8fc 100%);border-left:5px solid var(--accent);border-radius:15px;padding:18px;min-height:205px;border:1px solid #d7e7ef}.translation{color:#35505f}.source{font-size:.85rem;color:#708792;border-top:1px solid var(--line);margin-top:16px;padding-top:10px}svg{max-width:100%;height:auto}.footer{text-align:center;color:#7a8f98;font-size:.88rem;margin:22px 0}.tiny{font-size:.9rem;color:var(--muted)}
+@media(max-width:760px){.wrap{padding:12px}.hero,.card{padding:18px}.two{grid-template-columns:1fr}.verse{font-size:1.55rem}.tab{width:100%;text-align:center}}
+</style><link rel="stylesheet" href="../assets/luminous-path.css"><script defer src="../assets/app-shell.js"></script><script>function lpGet(k){try{return localStorage.getItem(k)}catch(_e){return null}}function lpSet(k,v){try{localStorage.setItem(k,v)}catch(_e){}}</script>
+<style id="hafalan-hub-style">
+.hafalan-hub{position:fixed;z-index:2147483000;right:14px;bottom:14px;font-family:"Segoe UI",Arial,sans-serif;color:#173b38}
+.hafalan-hub summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.94);border:1px solid rgba(15,95,73,.22);box-shadow:0 12px 34px rgba(0,60,55,.2);font-size:13px;font-weight:800;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hafalan-hub summary::-webkit-details-marker{display:none}.hafalan-hub[open] summary{border-radius:16px 16px 0 0}
+.hafalan-hub nav{display:grid;min-width:190px;padding:8px;border-radius:16px 0 16px 16px;background:rgba(255,255,255,.97);border:1px solid rgba(15,95,73,.2);box-shadow:0 16px 38px rgba(0,60,55,.22)}
+.hafalan-hub a{display:flex!important;align-items:center;gap:10px;padding:10px 12px!important;border-radius:11px!important;color:#173b38!important;text-decoration:none!important;font-size:13px!important;font-weight:700!important;line-height:1.2!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.hafalan-hub a:hover,.hafalan-hub a:focus{background:#e6f5ef!important;outline:none}.hafalan-hub a[aria-current="page"]{background:#0f5f49!important;color:#fff!important}
+@media(max-width:600px){.hafalan-hub{right:9px;bottom:9px}.hafalan-hub summary{min-height:40px;padding:8px 12px}.hafalan-hub nav{min-width:176px}}
+@media print{.hafalan-hub{display:none!important}}
+</style>
+</head><body><main class="wrap"><section class="hero"><span class="chip">Verse Visual Card • Unit 170</span><h1><span class="arabic">غ-ل-ق</span> dalam contoh ayat Quran</h1><p class="subtitle">Kad ayat interaktif dengan visual memori: klik tab untuk melihat contoh ayat dan ulang hafalan akar kata.</p><div class="rootline"><span class="chip">Root: Gh-L-Q</span><span class="chip">Makna: Menutup / Terkunci</span><span class="chip">Kategori: Tertutup</span></div></section>
+<section class="card two main-card"><div><div class="arabic verse">وَرَٰوَدَتْهُ ٱلَّتِى هُوَ فِى بَيْتِهَا عَن نَّفْسِهِۦ <span class="highlight">وَغَلَّقَتِ</span> ٱلْأَبْوَٰبَ وَقَالَتْ هَيْتَ لَكَ قَالَ مَعَاذَ ٱللَّهِ إِنَّهُۥ رَبِّىٓ أَحْسَنَ مَثْوَاىَ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّٰلِمُونَ</div><p style="text-align:center" class="translation">“Dan perempuan yang Yusuf tinggal di rumahnya, bersungguh-sungguh memujuk Yusuf berkehendakkan dirinya; dan perempuan itupun menutup pintu-pintu serta berkata: &quot;Marilah ke mari, aku bersedia untukmu&quot;. Yusuf menjawab: &quot;Aku berlindung kepada Allah (dari perbuatan yang keji itu); sesungguhnya Tuhanku telah memuliharaku dengan sebaik-baiknya; sesungguhnya orang-orang yang zalim tidak akan berjaya”</p><div style="text-align:center"><span class="ref">Surah Yusuf • 12:23</span></div><div class="focus"><b>Fokus:</b> Perkataan <span class="highlight">وَغَلَّقَتِ</span> dikenal pasti dalam korpus sebagai sebahagian daripada akar <span class="highlight">غ-ل-ق</span>, yang berkaitan dengan makna <span class="highlight">menutup / terkunci</span>.</div></div><div class="visual-wrap"><div class="visual-card"><svg viewBox="0 0 440 340" role="img" aria-label="غ-ل-ق"><title>غ-ل-ق</title><desc>MENUTUP / TERKUNCI</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edf7fb"/></linearGradient>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a5f7a"/><stop offset="1" stop-color="#3498db"/></linearGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#7cb4cb" flood-opacity=".18"/></filter>
+</defs>
+<rect x="10" y="10" width="420" height="320" rx="28" fill="url(#bg)" stroke="#d6e7ef"/>
+<circle cx="78" cy="74" r="44" fill="url(#g1)" filter="url(#sh)"/>
+<text x="78" y="84" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" class="arabic">غ-ل-ق</text>
+<text x="220" y="42" text-anchor="middle" fill="#4d6774" font-size="13" font-weight="700">VISUAL MEMORI</text>
+
+<rect x="152" y="92" width="136" height="188" rx="18" fill="#eef8fc" stroke="#d2e7f0"/>
+<rect x="176" y="116" width="88" height="140" rx="12" fill="#fff" stroke="#d2e7f0"/>
+<circle cx="246" cy="188" r="6" fill="#e7a43c"/>
+<path d="M118 224 h46" stroke="#8cc0d8" stroke-width="10" stroke-linecap="round"/>
+<path d="M120 224 l18 -18 M120 224 l18 18" stroke="#8cc0d8" stroke-width="10" stroke-linecap="round"/>
+<path d="M322 148 h-46" stroke="#1a5f7a" stroke-width="10" stroke-linecap="round"/>
+<path d="M320 148 l-18 -18 M320 148 l-18 18" stroke="#1a5f7a" stroke-width="10" stroke-linecap="round"/>
+
+<rect x="42" y="278" width="356" height="28" rx="14" fill="#f5fbfe" stroke="#dcecf2"/>
+<text x="220" y="297" text-anchor="middle" fill="#6c8692" font-size="13">MENUTUP / TERKUNCI</text>
+</svg></div><div class="memory-box"><div class="label">Tip hafalan visual</div><p>Bayangkan pintu dan arah masuk-keluar — akar ini senang diingat melalui pergerakan atau perubahan keadaan.</p><p class="tiny"><b>Akar:</b> <span class="arabic">غ-ل-ق</span> • <b>Makna utama:</b> Menutup / Terkunci</p></div></div></section><section class="card"><h2>Contoh ayat yang telah disemak</h2><p class="muted">1 contoh ayat Qurani yang tersedia untuk akar ini. Klik tab untuk melihat ayat, terjemahan dan perkataan fokus.</p><div class="tabs"><button class="tab active" data-i="0">12:23 وَغَلَّقَتِ</button></div><div id="panel"></div><p class="source">Sumber ayat dan terjemahan: <code>Nota_250_Kata_Dasar_Al_Quran_Disemak.md</code>. Perkataan sasaran telah dipadankan dengan akar kata dalam edisi semakan.</p></section><div class="footer">Klik tab ayat untuk ulang hafalan akar dan konteks.</div></main><script>
+const verses=[{"surah":"Yusuf","ref":"12:23","arabicHtml":"وَرَٰوَدَتْهُ ٱلَّتِى هُوَ فِى بَيْتِهَا عَن نَّفْسِهِۦ <span class=\"highlight\">وَغَلَّقَتِ<\/span> ٱلْأَبْوَٰبَ وَقَالَتْ هَيْتَ لَكَ قَالَ مَعَاذَ ٱللَّهِ إِنَّهُۥ رَبِّىٓ أَحْسَنَ مَثْوَاىَ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّٰلِمُونَ","translation":"Dan perempuan yang Yusuf tinggal di rumahnya, bersungguh-sungguh memujuk Yusuf berkehendakkan dirinya; dan perempuan itupun menutup pintu-pintu serta berkata: \"Marilah ke mari, aku bersedia untukmu\". Yusuf menjawab: \"Aku berlindung kepada Allah (dari perbuatan yang keji itu); sesungguhnya Tuhanku telah memuliharaku dengan sebaik-baiknya; sesungguhnya orang-orang yang zalim tidak akan berjaya","focusHtml":"Perkataan <span class=\"highlight\">وَغَلَّقَتِ<\/span> dikenal pasti dalam korpus sebagai sebahagian daripada akar <span class=\"highlight\">غ-ل-ق<\/span>, yang berkaitan dengan makna <span class=\"highlight\">menutup / terkunci<\/span>.","focusWord":"وَغَلَّقَتِ","tab":"12:23 وَغَلَّقَتِ"}];
+const panel=document.getElementById('panel');
+const tabs=[...document.querySelectorAll('.tab')];
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]));}
+function render(index){
+  const safeIndex=Math.max(0,Math.min(Number(index)||0,verses.length-1));
+  const v=verses[safeIndex];
+  tabs.forEach((tab,i)=>tab.classList.toggle('active',i===safeIndex));
+  panel.innerHTML=`<div class="arabic verse">${v.arabicHtml}</div><p class="translation"><b>Maksud:</b> “${escapeHtml(v.translation)}”</p><p><b>Rujukan:</b> Surah ${escapeHtml(v.surah)} • ${escapeHtml(v.ref)}</p><p><b>Fokus akar:</b> ${v.focusHtml}</p>`;
+  lpSet('verse-card-170-disemak',String(safeIndex));
+}
+tabs.forEach((tab,i)=>tab.addEventListener('click',()=>render(i)));
+const saved=Number(lpGet('verse-card-170-disemak'));
+render(Number.isInteger(saved)&&saved>=0&&saved<verses.length?saved:0);
+</script><details class="hafalan-hub"><summary aria-label="Buka navigasi aplikasi">☰ HAFALAN</summary><nav aria-label="Navigasi antara komponen"><a href="../../index.html"><span aria-hidden="true">⌂</span>Aplikasi Utama</a><a href="../../nota/index.html"><span aria-hidden="true">📖</span>Nota Interaktif</a><a href="../../kuiz/index.html"><span aria-hidden="true">✓</span>Kuiz Interaktif</a><a href="../../diagram/index.html" aria-current="page"><span aria-hidden="true">◉</span>Diagram Visual</a></nav></details></body></html>

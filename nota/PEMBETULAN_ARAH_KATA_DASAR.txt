@@ -1,0 +1,4 @@
+Pembetulan paparan kata dasar Arab
+
+Masalah: label seperti ق-و-ل dipaksa kepada RTL walaupun urutan huruf telah disimpan secara eksplisit dengan tanda sempang.
+Pembaikan: label kata dasar kini menggunakan LTR + unicode-bidi:isolate, manakala ayat Al-Quran dan bentuk perkataan Arab kekal RTL.

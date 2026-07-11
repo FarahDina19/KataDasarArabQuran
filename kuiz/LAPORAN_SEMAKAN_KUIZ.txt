@@ -1,0 +1,33 @@
+LAPORAN SEMAKAN KUIZ HAFALAN 250 KATA DASAR AL-QURAN
+=====================================================
+
+Status pembaikan
+-----------------
+- 250 kata dasar dikekalkan.
+- 1,500 soalan dikekalkan: 500 Mudah, 500 Sederhana dan 500 Sukar.
+- Semua label umum “Bentuk Qurani sebenar” diganti dengan klasifikasi morfologi sebenar.
+- Soalan Sukar 2 dibina semula supaya hanya mempunyai satu jawapan benar.
+- Terjemahan Melayu dipulihkan daripada teks Abdullah Muhammad Basmeih termasuk tanda baca.
+- Contoh ayat bagi 12 kata dasar polisemi diganti dengan contoh yang lebih selari dengan makna teras.
+- Makna bagi unit 115, 167, 220 dan 230 diperluas supaya selari dengan keluarga katanya.
+- Transliterasi semua kata dasar diseragamkan berdasarkan huruf Arab asal.
+
+Taburan klasifikasi morfologi (777 bentuk)
+--------------------------------------------------
+- Isim (kata nama): 273
+- Fi‘il mudari‘ (kata kerja kini/akan datang): 181
+- Fi‘il madi (kata kerja lampau): 135
+- Isim fa‘il (kata nama pelaku): 61
+- Fi‘il amar (kata perintah): 47
+- Sifat (kata adjektif): 20
+- Masdar (kata nama perbuatan): 17
+- Fi‘il madi pasif (kata kerja lampau pasif): 13
+- Isim khas (kata nama khas): 11
+- Fi‘il mudari‘ pasif (kata kerja kini/akan datang pasif): 11
+- Isim maf‘ul (kata nama penerima perbuatan): 8
+
+Sumber semakan
+--------------
+- Teks dan analisis morfologi: Quranic Arabic Corpus.
+- Terjemahan Melayu: Abdullah Muhammad Basmeih.
+- Semua data digunakan secara luar talian dalam aplikasi ini.

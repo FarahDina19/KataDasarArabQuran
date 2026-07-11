@@ -1,0 +1,9 @@
+PEMBETULAN PAPARAN KATA DASAR BESAR
+
+Punca:
+Paparan utama memecahkan kata dasar kepada kad huruf berasingan. Kad disusun kiri-ke-kanan, menyebabkan huruf pertama Arab berada di sebelah kiri.
+
+Pembaikan:
+Paparan kad utama kini menggunakan flex-direction: row-reverse. Oleh itu, bagi ق-و-ل, huruf ق berada di kanan, و di tengah dan ل di kiri, lalu dibaca dengan betul dari kanan ke kiri.
+
+Label kecil bertanda sempang tidak diubah. Ayat Al-Quran kekal RTL.

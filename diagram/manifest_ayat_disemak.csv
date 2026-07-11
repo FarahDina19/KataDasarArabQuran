@@ -1,0 +1,251 @@
+﻿unit,akar,makna,jumlah_ayat,rujukan
+1,ق-و-ل,Berkata / Berucap,3,2:55; 3:31; 4:148
+2,ك-و-ن,Menjadi / Adalah,3,2:172; 3:104; 4:16
+3,أ-ل-ه,Tuhan / Sembahan,3,2:55; 3:11; 4:134
+4,ر-ب-ب,Pemelihara / Tuhan / Pendidik,3,2:127; 6:1; 7:3
+5,أ-م-ن,Aman / Percaya / Beriman,3,2:55; 3:90; 4:139
+6,ع-ل-م,Mengetahui / Mengajar / Ilmu,3,2:127; 4:26; 6:33
+7,أ-ت-ي,Datang / Memberi,3,2:146; 3:100; 4:4
+8,ك-ف-ر,Menutup / Ingkar / Kufur,3,3:90; 4:139; 14:2
+9,ج-ي-ء,Datang,3,3:105; 6:43; 9:128
+10,ع-م-ل,Melakukan / Beramal / Bekerja,3,2:139; 6:43; 7:153
+11,ر-أ-ي,Melihat / Berpendapat,3,2:55; 4:44; 6:47
+12,ش-ي-ء,Sesuatu / Menghendaki,3,4:4; 6:83; 11:85
+13,خ-ل-ق,Mencipta,3,6:1; 14:19; 15:85
+14,ن-ز-ل,Turun / Menurunkan,3,2:176; 6:156; 16:64
+15,ك-ذ-ب,Berdusta / Mendustakan,3,3:11; 6:21; 7:64
+16,ح-ق-ق,Benar / Hak / Kebenaran,3,2:146; 9:33; 14:19
+17,أ-ر-ض,Bumi,3,2:116; 4:42; 5:21
+18,س-م-و,Langit / Tinggi / Nama,3,2:116; 6:2; 7:180
+19,ق-و-م,Berdiri / Bangkit / Kaum,3,3:113; 4:159; 5:21
+20,ي-و-م,Hari,3,3:194; 4:42; 9:44
+21,أ-ي-ي,Tanda / Mukjizat / Ayat,3,2:172; 3:11; 6:21
+22,ن-و-س,Manusia,3,2:224; 10:57; 11:85
+23,ر-س-ل,Mengutus / Rasul,3,3:194; 4:42; 7:79
+24,ك-ت-ب,Menulis / Kitab / Mewajibkan,3,2:146; 3:113; 5:21
+25,ع-ب-د,Menyembah / Mengabdi / Hamba,3,2:172; 7:194; 18:102
+26,ر-ح-م,Kasih Sayang / Rahmat,3,3:31; 4:16; 10:57
+27,د-ع-و,Berdoa / Menyeru / Memanggil,3,3:104; 7:180; 10:10
+28,ه-د-ي,Memberi Petunjuk,3,4:26; 9:33; 10:57
+29,ن-و-ر,Cahaya / Menerangi,3,2:201; 6:1; 41:28
+30,ح-ك-م,Menetapkan / Menghukum / Bijaksana,3,4:26; 21:78; 33:34
+31,س-م-ع,Mendengar,3,2:127; 4:134; 19:98
+32,ق-د-ر,Menetapkan / Mengukur / Mampu,3,4:149; 29:62; 36:81
+33,و-ل-ي,Melindungi / Pemimpin / Teman Rapat,3,2:205; 4:139; 7:79
+34,ع-ذ-ب,Menyeksa / Azab,3,2:201; 3:105; 4:161
+35,ف-ع-ل,Melakukan / Perbuatan,3,14:45; 21:79; 2:24
+36,م-و-ت,Mati,3,3:157; 4:159; 36:12
+37,ك-ب-ر,Besar / Takbur,3,7:48; 10:75; 16:49
+38,و-ج-د,Mendapat / Menemukan / Berada,3,38:44; 43:24; 4:82
+39,ض-ل-ل,Sesat / Menyesatkan,3,3:90; 4:44; 6:74
+40,ح-ي-ي,Hidup / Menghidupkan,3,10:10; 11:15; 13:34
+41,ب-ي-ن,Jelas / Nyata / Menerangkan,3,2:224; 3:105; 4:26
+42,ر-ج-ع,Kembali / Mengembalikan,3,3:83; 7:168; 2:28
+43,ق-ض-ي,Menetapkan / Memutuskan,3,6:2; 17:4; 19:21
+44,ح-س-ب,Menghitung / Mengira / Cukup,3,18:102; 24:38; 65:8
+45,ج-ع-ل,Menjadikan / Menciptakan,3,2:224; 6:1; 10:100
+46,ش-ه-د,Menyaksikan / Hadir,3,4:159; 17:78; 21:78
+47,ن-ذ-ر,Bernazar / Memberi Amaran,3,10:101; 34:34; 71:1
+48,س-ب-ل,Jalan,3,2:195; 4:44; 25:57
+49,ظ-ل-م,Zalim / Gelap / Menganiaya,3,4:49; 5:39; 6:1
+50,أ-خ-ذ,Mengambil / Menyiksa,3,2:55; 3:11; 4:139
+51,ع-ق-ل,Berfikir / Memahami / Berakal,3,10:100; 3:65; 67:10
+52,و-ف-ي,Memenuhi / Menyempurnakan / Wafat,3,11:15; 40:77; 2:40
+53,س-أ-ل,Meminta / Bertanya,3,17:85; 21:7; 25:57
+54,ب-ص-ر,Melihat / Pandangan,3,4:134; 32:9; 6:104
+55,ن-ف-س,Jiwa / Diri / Bernafas,3,4:4; 9:44; 10:100
+56,س-ج-د,Sujud / Tunduk,3,3:113; 16:49; 27:25
+57,و-ق-ي,Menjaga / Bertakwa,3,2:183; 9:44; 10:6
+58,ق-ر-أ,Membaca / Menghimpun,3,17:78; 18:54; 20:113
+59,ج-ز-ي,Membalas,3,5:85; 7:180; 17:98
+60,ن-ص-ر,Menolong / Membela,3,3:67; 16:37; 17:80
+61,ت-و-ب,Bertaubat / Kembali,3,3:90; 4:16; 5:39
+62,غ-ف-ر,Mengampuni / Menutupi Dosa,3,2:225; 3:31; 7:153
+63,ز-ك-و,Suci / Berkembang / Zakat,3,4:49; 5:55; 21:73
+64,ح-ب-ب,Cinta / Suka,3,2:195; 3:31; 41:17
+65,د-خ-ل,Masuk,3,5:21; 12:99; 17:80
+66,خ-ر-ج,Keluar / Mengeluarkan,3,17:80; 27:25; 47:13
+67,ذ-ك-ر,Mengingat / Peringatan,3,7:3; 11:114; 20:113
+68,ش-ك-ر,Bersyukur / Berterima Kasih,3,2:172; 7:144; 32:9
+69,ص-ب-ر,Bersabar / Menahan Diri,3,16:127; 38:44; 40:77
+70,ج-ه-د,Berusaha Keras / Berjuang,3,9:44; 3:142; 5:35
+71,ن-ف-ق,Membelanjakan / Munafik,3,2:195; 17:100; 3:92
+72,ص-ل-ح,Baik / Memperbaiki / Damai,3,2:224; 4:16; 5:39
+73,م-ل-ك,Memiliki / Menguasai / Raja,3,12:54; 16:49; 17:95
+74,ح-م-د,Memuji,3,6:1; 11:73; 25:58
+75,ر-ز-ق,Memberi Rezeki / Kurniaan,3,2:172; 24:38; 29:62
+76,ب-ع-ث,Membangkitkan / Mengutus,3,10:75; 16:84; 17:98
+77,ح-ش-ر,Mengumpulkan,3,6:22; 20:124; 25:17
+78,ك-س-ب,Mengusahakan / Mendapat Kerja,3,2:225; 4:112; 7:39
+79,ف-ر-ح,Bergembira,3,11:10; 30:36; 57:23
+80,ح-ز-ن,Bersedih,3,6:33; 16:127; 7:49
+81,ب-ش-ر,Memberi Khabar Gembira / Manusia,3,45:8; 4:165; 6:48
+82,و-ع-د,Berjanji / Ancaman,3,3:194; 17:104; 20:58
+83,ب-د-ل,Menukar / Menggantikan,3,2:181; 10:64; 18:27
+84,ف-ت-ن,Menguji / Fitnah / Bencana,3,33:14; 85:10; 2:193
+85,ج-م-ع,Mengumpulkan / Berhimpun,3,3:157; 4:139; 7:48
+86,س-ل-م,Islam / Damai,3,3:67; 10:10; 27:42
+87,ح-س-ن,Baik / Sangat Baik,3,2:195; 7:168; 11:114
+88,ز-ي-ن,Menghiasi / Perhiasan,3,6:43; 11:15; 7:31
+89,ش-ر-ر,Buruk / Jahat,3,41:51; 72:10; 98:6
+90,خ-ي-ر,Baik / Lebih Baik / Pilihan,3,2:280; 3:104; 4:149
+91,ق-ل-ب,Membalikkan / Hati,3,2:225; 5:21; 6:43
+92,ف-س-د,Kerosakan / Membinasakan,3,2:205; 11:85; 28:83
+93,ر-ض-ي,Redha / Puas Hati,3,66:1; 3:162; 10:7
+94,ض-ر-ر,Mudarat / Bahaya / Kesukaran,3,22:12; 25:55; 3:134
+95,ن-ف-ع,Memberi Manfaat,3,22:12; 25:55; 23:21
+96,م-س-س,Menyentuh / Menimpa,3,35:35; 3:24; 11:10
+97,د-و-ن,Bawah / Selain Daripada,3,4:139; 7:3; 18:102
+98,ك-ل-م,Berkata-Kata / Melukai,3,4:164; 7:144; 12:54
+99,ن-ه-ي,Melarang / Mencegah,3,3:104; 4:161; 2:193
+100,أ-م-ر,Menyuruh / Urusan / Perintah,3,3:104; 6:58; 11:58
+101,خ-و-ف,Takut,3,8:58; 28:34; 72:13
+102,ت-ب-ع,Mengikut / Mengekori,3,3:31; 7:3; 15:65
+103,ص-د-ق,Benar / Membenarkan / Sedekah,3,2:280; 4:4; 7:194
+104,ح-م-ل,Membawa / Memikul / Mengandung,3,4:112; 16:7; 13:8
+105,أ-ك-ل,Makan,3,2:172; 4:4; 12:47
+106,ش-ر-ب,Minum,3,7:31; 16:10; 76:21
+107,ج-ر-ي,Mengalir / Berlari / Berlaku,3,5:85; 45:12; 11:41
+108,ح-ل-ل,Halal / Melepaskan / Singgah,3,4:160; 35:35; 66:1
+109,ح-ر-م,Haram / Dilarang / Suci,3,4:160; 5:26; 66:1
+110,ع-ه-د,Perjanjian / Janji,3,2:40; 16:95; 33:15
+111,ع-د-و,Musuh / Melampaui Batas,3,20:80; 41:28; 2:190
+112,ن-ظ-ر,Melihat / Memerhati / Menunggu,3,2:55; 10:101; 30:42
+113,ز-ع-م,Menyangka / Mendakwa,3,17:56; 18:52; 6:22
+114,ي-ق-ن,Yakin,3,27:22; 2:4; 32:12
+115,خ-ل-ف,Belakang / Mengganti,3,2:176; 3:105; 10:6
+116,ت-ر-ك,Meninggalkan / Membiarkan,3,4:9; 11:53; 59:5
+117,ر-ف-ع,Mengangkat / Meninggikan,3,2:127; 6:83; 24:36
+118,و-ض-ع,Meletakkan / Melahirkan,3,39:69; 9:47; 3:96
+119,ه-ب-ط,Turun / Jatuh Ke Bawah,3,7:13; 2:38; 11:48
+120,د-ر-ك,Menyusul / Mendapatkan / Bawah,3,27:66; 36:40; 4:145
+121,ل-ق-ي,Bertemu / Berjumpa,3,2:195; 18:105; 32:10
+122,ب-ل-غ,Sampai / Menyampaikan,3,7:79; 16:7; 19:8
+123,ك-ت-م,Menyembunyikan / Menutupi,3,2:146; 4:42; 5:99
+124,و-س-ع,Luas / Kelapangan / Mampu,3,2:268; 6:147; 7:42
+125,ض-ي-ق,Sempit / Kesempitan,3,16:127; 11:77; 25:13
+126,ق-ر-ب,Dekat / Menghampiri,3,50:16; 4:8; 7:56
+127,ب-ع-د,Jauh / Selepas,3,2:176; 3:90; 5:39
+128,س-و-أ,Buruk / Kejahatan,3,4:148; 7:153; 42:40
+129,ث-ق-ل,Berat / Membebani,3,16:7; 4:40; 9:41
+130,خ-ف-ف,Ringan / Meringankan,3,2:86; 9:41; 40:49
+131,و-ر-ث,Mewarisi / Pusaka,3,33:27; 7:128; 21:105
+132,س-ر-ف,Berlebih-Lebihan / Melampaui,3,7:31; 20:127; 25:67
+133,خ-س-ر,Rugi / Kerugian,3,5:21; 39:65; 2:121
+134,ف-ل-ح,Berjaya / Bertani,3,3:104; 6:21; 5:35
+135,ن-ج-و,Selamat / Menyelamatkan,3,7:64; 10:92; 11:58
+136,ه-ل-ك,Binasa / Hancur,3,2:195; 6:47; 17:16
+137,ع-م-ر,Memakmurkan / Umur / Hidup,3,9:17; 10:16; 21:44
+138,و-ق-ع,Jatuh / Terjadi / Berlaku,3,27:82; 18:53; 7:171
+139,ز-و-ج,Pasangan / Suami Isteri,3,66:1; 13:23; 15:88
+140,ن-س-ي,Lupa,3,32:14; 45:34; 19:23
+141,م-ر-ض,Sakit / Penyakit,3,33:12; 2:10; 9:125
+142,ش-ف-ي,Sembuh / Penawar,3,10:57; 17:82; 9:14
+143,غ-ن-ي,Kaya / Tidak Memerlukan,3,7:48; 10:101; 14:8
+144,ف-ق-ر,Fakir / Miskin / Memerlukan,3,2:268; 28:24; 24:32
+145,أ-ج-ل,Tempoh / Waktu Ditetapkan,3,6:2; 28:28; 46:3
+146,ش-ع-ر,Menyedari / Merasa / Syair,3,12:107; 21:5; 2:154
+147,ن-ط-ق,Berbicara / Bertutur,3,23:62; 27:16; 41:21
+148,و-ك-ل,Mewakilkan / Tawakal,3,9:51; 17:54; 6:107
+149,ع-ز-ز,Kuat / Mulia / Hebat,3,4:139; 9:128; 3:6
+150,ذ-ل-ل,Hina / Menundukkan,3,67:15; 7:152; 27:34
+151,م-ن-ن,Memberi Kurnia / Mengungkit,3,20:80; 6:53; 28:5
+152,أ-د-ي,Menunaikan / Menyampaikan,3,44:18; 4:58; 2:283
+153,ح-ف-ظ,Menjaga / Memelihara,3,6:104; 24:30; 4:80
+154,ض-ي-ع,Menyia-Nyiakan / Hilang,3,18:30; 3:171; 19:59
+155,ش-ق-ق,Membelah / Menyukarkan,3,2:176; 13:34; 16:7
+156,س-ك-ن,Tinggal / Tenang,3,14:45; 17:104; 46:25
+157,ح-ر-ك,Bergerak,1,75:16
+158,غ-ر-ر,Menipu / Terpedaya,3,3:24; 33:12; 40:4
+159,ن-و-م,Tidur,3,30:23; 25:47; 7:97
+160,ق-ت-ل,Membunuh / Memerangi,3,3:157; 12:9; 2:154
+161,د-ب-ر,Mengatur / Belakang,3,5:21; 15:65; 4:82
+162,ع-ل-و,Tinggi / Paling Tinggi,3,28:68; 38:75; 63:5
+163,م-ح-ن,Menguji / Peperiksaan,2,49:3; 60:10
+164,ق-ب-ل,Menerima / Menghadap / Sebelum,3,2:127; 3:11; 4:26
+165,أ-خ-ر,Akhir / Terakhir / Menangguh,3,2:201; 4:134; 7:39
+166,ب-د-أ,Memulai,3,29:19; 7:29; 21:104
+167,ع-و-د,Kembali / Berlindung,3,40:31; 7:65; 18:20
+168,خ-ت-م,Menutup / Memateri,3,2:7; 33:40; 36:65
+169,ف-ت-ح,Membuka / Kemenangan,3,23:77; 32:29; 34:26
+170,غ-ل-ق,Menutup / Terkunci,1,12:23
+171,خ-م-ر,Menutup / Khamar,3,5:90; 12:41; 5:91
+172,ر-ج-س,Kotor / Najis / Hukuman,3,10:100; 5:90; 9:125
+173,ل-ب-س,Memakai / Mencampuraduk,3,35:33; 6:82; 25:47
+174,ن-ز-ع,Mencabut / Menarik Keluar,3,8:46; 11:9; 22:67
+175,م-ك-ر,Merancang Tipu Daya,3,12:102; 6:123; 16:45
+176,س-ح-ر,Sihir / Mempesona,3,20:58; 46:7; 21:3
+177,خ-د-ع,Menipu,3,8:62; 2:9; 4:142
+178,أ-ب-ي,Enggan / Menolak Keras,3,17:89; 2:34; 9:32
+179,ع-ص-ي,Menderhaka / Bermaksiat,3,4:42; 14:36; 20:121
+180,ق-ط-ع,Memotong / Memutuskan,3,7:168; 15:65; 5:38
+181,و-ص-ل,Menyambungkan,3,13:21; 11:70; 28:35
+182,ف-ص-ل,Memisahkan / Terperinci,3,6:98; 7:133; 9:11
+183,غ-ض-ب,Marah / Kemurkaan,3,7:152; 4:93; 20:81
+184,أ-س-ف,Sedih / Marah / Kesal,3,12:84; 18:6; 43:55
+185,ر-غ-ب,Berharap / Menginginkan,3,19:46; 2:130; 68:32
+186,ر-ه-ب,Takut / Gerun,3,2:40; 7:154; 59:13
+187,ل-ع-ب,Bermain,3,6:32; 9:65; 29:64
+188,ل-ه-و,Melalaikan / Hiburan,3,6:32; 21:3; 29:64
+189,س-خ-ر,Menundukkan / Memperolok,3,21:79; 39:56; 45:12
+190,ع-ج-ل,Segera / Tergesa-Gesa,3,6:58; 22:47; 7:152
+191,ظ-ه-ر,Menampakkan / Muncul,3,9:33; 25:55; 11:92
+192,ج-ر-م,Berdosa / Jenayah,3,10:17; 46:25; 6:123
+193,أ-ث-م,Dosa,3,4:107; 2:181; 5:29
+194,خ-ط-أ,Kesalahan / Tersilap,3,4:112; 20:73; 2:81
+195,ح-س-ر,Menyesal / Keluh Kesah,3,39:56; 17:29; 21:19
+196,ق-ن-ت,Taat / Berdiri Lama Dalam Solat,3,2:116; 33:31; 16:120
+197,خ-ش-ع,Khusyuk / Tunduk Merendah,3,20:108; 68:43; 59:21
+198,ط-و-ع,Taat / Patuh / Sukarela,3,3:83; 21:43; 33:71
+199,ك-ر-ه,Benci / Terpaksa,3,3:83; 9:33; 20:73
+200,و-ق-ف,Berhenti / Berdiri Tegak,3,6:27; 6:30; 37:24
+201,س-ي-ر,Berjalan / Mengembara,3,30:42; 3:137; 12:10
+202,س-ع-ي,Berusaha / Berjalan Cepat,3,2:205; 20:66; 21:94
+203,م-ش-ي,Berjalan,3,17:95; 67:15; 25:7
+204,ق-ع-د,Duduk / Tidak Turut Serta,3,2:127; 9:46; 17:29
+205,ج-ل-س,Duduk / Majlis,1,58:11
+206,ن-ق-م,Membenci / Membalas Dendam,3,32:22; 7:126; 39:37
+207,ع-ف-و,Memaafkan / Menghapus,3,4:149; 42:40; 3:134
+208,ص-ف-ح,Berpaling / Memaafkan,3,15:85; 64:14; 43:5
+209,ر-أ-ف,Belas Kasihan / Penyayang,3,9:128; 16:7; 2:207
+210,ل-ط-ف,Lembut / Halus / Maha Teliti,3,33:34; 22:63; 6:103
+211,و-د-د,Kasih / Pengasih,3,4:42; 3:69; 60:2
+212,خ-ل-ل,Menyelinap / Kawan Rapat,3,17:73; 9:47; 18:33
+213,ق-س-م,Membahagi / Bersumpah,3,27:49; 4:8; 5:53
+214,ح-ل-ف,Bersumpah,3,9:96; 58:18; 4:62
+215,س-ب-ق,Mendahului / Terdahulu,3,29:28; 20:99; 36:40
+216,ل-ح-ق,Menyusul / Mengikuti,3,34:27; 3:170; 52:21
+217,ن-د-م,Menyesal,3,49:6; 10:54; 5:31
+218,ف-ط-ر,Mencipta / Membelah,3,11:51; 21:56; 6:79
+219,ش-ر-ع,Mensyariatkan / Menetapkan,3,45:18; 42:21; 7:163
+220,ن-س-خ,Menghapus / Membatalkan,3,7:154; 45:29; 2:106
+221,ي-د-ي,Tangan / Kekuasaan,3,2:195; 23:88; 38:44
+222,غ-ض-ض,Menundukkan / Merendahkan,3,24:30; 31:19; 49:3
+223,ح-ف-ي,Mengetahui / Menyambut,3,19:47; 47:37; 7:187
+224,ص-ف-ف,Menyusun Dalam Barisan,3,78:38; 67:19; 18:48
+225,د-ر-أ,Menolak Keburukan,3,3:168; 28:54; 24:8
+226,د-ف-ع,Menolak / Mempertahankan,3,22:38; 41:34; 23:96
+227,ج-د-ل,Berdebat / Membantah,3,4:107; 18:54; 43:58
+228,خ-ص-م,Bertengkar / Bermusuh,3,43:58; 4:105; 27:45
+229,ح-ج-ج,Berhujah / Menunaikan Haji,3,2:139; 6:83; 22:27
+230,ع-م-د,Tiang / Menyokong,3,4:93; 13:2; 33:5
+231,ص-ن-ع,Membuat / Menghasilkan,3,5:63; 11:16; 20:69
+232,ف-ر-ق,Membezakan / Memisahkan,3,2:146; 3:105; 23:109
+233,ق-ص-ص,Menceritakan / Mengikuti Jejak,3,4:164; 3:62; 12:5
+234,ت-ل-و,Membaca / Mengiringi,3,3:113; 33:34; 45:8
+235,ر-ت-ل,Membaca Perlahan Dan Jelas,2,25:32; 73:4
+236,ح-س-س,Merasakan Melalui Deria,3,19:98; 21:102; 3:52
+237,م-س-خ,Merubah Bentuk Buruk,1,36:67
+238,ن-ف-خ,Meniup Sangkakala / Roh,3,32:9; 18:99; 21:91
+239,س-ب-ح,Mensucikan / Berenang,3,2:116; 10:10; 21:79
+240,ث-ب-ت,Menetapkan / Teguh,3,2:250; 14:24; 16:102
+241,ب-ر-ز,Muncul / Keluar,3,2:250; 40:16; 18:47
+242,ك-ب-ت,Mengalahkan / Merendahkan,2,58:5; 3:127
+243,م-د-د,Memanjangkan / Memberi Bantuan,3,3:124; 15:88; 17:20
+244,ن-ص-ب,Menegakkan / Penat,3,4:44; 35:35; 5:90
+245,ه-و-ي,Jatuh / Hawa Nafsu,3,45:18; 47:14; 23:71
+246,ط-ب-ع,Mencetak / Menutup Hati,3,9:87; 16:108; 63:3
+247,س-ف-ك,Menumpahkan Darah,2,2:84; 2:30
+248,ح-ر-ث,Mengusahakan Tanah / Ladang,3,2:205; 21:78; 2:223
+249,ز-ر-ع,Menanam / Tumbuhan,3,12:47; 18:32; 16:11
+250,ل-ق-ط,Memungut / Mengambil,2,28:8; 12:10

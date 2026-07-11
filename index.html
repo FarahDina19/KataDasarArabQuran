@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6fafe">
+  <meta name="description" content="Aplikasi hafalan 250 kata dasar Al-Quran melalui nota, kuiz dan diagram interaktif.">
+  <title>HAFALAN — 250 Kata Dasar Al-Quran</title>
+  <style>
+    :root {
+      --surface: #f6fafe;
+      --surface-low: #f0f4f8;
+      --surface-high: #e4e9ed;
+      --surface-highest: #dfe3e7;
+      --ink: #171c1f;
+      --ink-soft: #3b494c;
+      --outline: #bac9cc;
+      --primary: #006875;
+      --primary-bright: #00e5ff;
+      --primary-soft: #9cf0ff;
+      --secondary: #9a25ae;
+      --secondary-bright: #ed76fd;
+      --secondary-soft: #ffd6fe;
+      --tertiary: #705d00;
+      --tertiary-bright: #f5cd00;
+      --tertiary-soft: #ffe170;
+      --danger: #ba1a1a;
+      --glass: rgba(255,255,255,.76);
+      --glass-strong: rgba(255,255,255,.9);
+      --radius-sm: 14px;
+      --radius-md: 24px;
+      --radius-lg: 32px;
+      --radius-xl: 42px;
+      --shadow-soft: 0 18px 50px rgba(0,104,117,.12), 0 2px 8px rgba(0,104,117,.08);
+      --shadow-card: 12px 16px 34px rgba(0,104,117,.12), -8px -8px 22px rgba(255,255,255,.82);
+      --shadow-purple: 0 18px 44px rgba(154,37,174,.16);
+      --shadow-yellow: 0 18px 44px rgba(112,93,0,.14);
+      --container: 1160px;
+      --header-h: 72px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Quicksand", "Aptos", "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(0,229,255,.11), transparent 25rem),
+        radial-gradient(circle at 92% 18%, rgba(237,118,253,.11), transparent 30rem),
+        radial-gradient(circle at 50% 70%, rgba(245,205,0,.07), transparent 30rem),
+        linear-gradient(145deg, var(--surface) 0%, var(--surface-low) 48%, #edf3f6 100%);
+      line-height: 1.6;
+      padding-bottom: 118px;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      z-index: -1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    img, svg { display: block; max-width: 100%; }
+
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 20px;
+      z-index: 999;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--header-h);
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      align-items: center;
+      gap: 12px;
+      padding: 10px max(18px, env(safe-area-inset-left));
+      background: rgba(246,250,254,.78);
+      backdrop-filter: blur(18px) saturate(1.2);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      border-bottom: 1px solid rgba(255,255,255,.7);
+      box-shadow: 0 8px 28px rgba(0,104,117,.07);
+    }
+
+    .brand {
+      justify-self: center;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--primary);
+      font-family: "Outfit", "Aptos Display", "Segoe UI", sans-serif;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      font-size: 20px;
+    }
+    .brand small {
+      font-family: inherit;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      opacity: .72;
+    }
+
+    .icon-button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--primary);
+      background: linear-gradient(145deg, rgba(156,240,255,.96), rgba(0,229,255,.74));
+      box-shadow: 5px 7px 18px rgba(0,104,117,.18), inset 1px 1px 0 rgba(255,255,255,.82);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .icon-button.settings {
+      justify-self: end;
+      background: transparent;
+      color: var(--ink-soft);
+      box-shadow: none;
+    }
+    .icon-button:hover { transform: translateY(-2px) scale(1.03); }
+    .icon-button:active { transform: translateY(1px) scale(.98); }
+    .icon-button svg { width: 22px; height: 22px; }
+
+    main {
+      width: min(var(--container), calc(100% - 36px));
+      margin: 0 auto;
+      padding-top: calc(var(--header-h) + 34px);
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - var(--header-h) - 26px);
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: clamp(34px, 6vw, 76px);
+      align-items: center;
+      padding: 34px 0 70px;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: .65;
+      z-index: -1;
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+    .orb.one { width: 230px; height: 230px; background: rgba(0,229,255,.22); left: -140px; top: 4%; }
+    .orb.two { width: 270px; height: 270px; background: rgba(237,118,253,.18); right: -150px; top: 28%; animation-delay: -3.2s; }
+    .orb.three { width: 180px; height: 180px; background: rgba(245,205,0,.13); left: 44%; bottom: -60px; animation-delay: -5s; }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate3d(0,0,0); }
+      50% { transform: translate3d(10px,-18px,0); }
+    }
+
+    .hero-copy { position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 34px;
+      padding: 6px 14px;
+      margin: 0 0 18px;
+      border-radius: 999px;
+      color: var(--primary);
+      background: rgba(156,240,255,.52);
+      border: 1px solid rgba(255,255,255,.86);
+      box-shadow: inset 0 1px 0 #fff, 0 7px 18px rgba(0,104,117,.08);
+      font-family: "Outfit", "Aptos Display", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary-bright);
+      box-shadow: 0 0 0 5px rgba(0,229,255,.16);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Outfit", "Aptos Display", "Segoe UI", sans-serif;
+      margin: 0;
+      line-height: 1.12;
+    }
+    .hero h1 {
+      max-width: 720px;
+      font-size: clamp(42px, 6.2vw, 76px);
+      letter-spacing: -.045em;
+      color: var(--primary);
+      text-wrap: balance;
+    }
+    .hero h1 span {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-decoration-thickness: 5px;
+      text-decoration-color: var(--tertiary-bright);
+      text-underline-offset: 7px;
+    }
+    .lead {
+      max-width: 660px;
+      margin: 24px 0 0;
+      color: var(--ink-soft);
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .btn {
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: "Outfit", "Aptos Display", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .btn svg { width: 20px; height: 20px; }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #007582 0%, var(--primary) 70%);
+      border: 1px solid rgba(255,255,255,.28);
+      box-shadow: 0 13px 28px rgba(0,104,117,.27), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,58,66,.24);
+    }
+    .btn-secondary {
+      color: var(--primary);
+      background: rgba(255,255,255,.76);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: var(--shadow-soft), inset 0 -2px 0 rgba(186,201,204,.35);
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary:hover { box-shadow: 0 18px 34px rgba(0,104,117,.31), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -3px 0 rgba(0,58,66,.2); }
+    .btn:active { transform: translateY(2px) scale(.99); box-shadow: 0 7px 15px rgba(0,104,117,.16); }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
+      max-width: 610px;
+      margin-top: 28px;
+    }
+    .quick-stat {
+      min-height: 78px;
+      padding: 14px 15px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.6);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: inset 0 1px 0 #fff, 0 8px 24px rgba(0,104,117,.07);
+    }
+    .quick-stat strong {
+      display: block;
+      color: var(--primary);
+      font: 800 25px/1 "Outfit", "Aptos Display", sans-serif;
+      margin-bottom: 5px;
+    }
+    .quick-stat span { color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+    .visual-card {
+      position: relative;
+      width: min(100%, 500px);
+      aspect-ratio: 1.18;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(140deg, rgba(255,255,255,.9), rgba(255,255,255,.48)),
+        radial-gradient(circle at 28% 28%, rgba(0,229,255,.24), transparent 42%),
+        radial-gradient(circle at 78% 68%, rgba(237,118,253,.2), transparent 40%);
+      border: 2px solid rgba(255,255,255,.85);
+      box-shadow: 0 30px 80px rgba(0,104,117,.18), 0 12px 28px rgba(154,37,174,.09), inset 1px 1px 0 rgba(255,255,255,1), inset -2px -2px 0 rgba(107,122,125,.12);
+      transform: rotateY(-4deg) rotateX(2deg);
+      transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    .visual-card:hover { transform: rotateY(0) rotateX(0) translateY(-5px); }
+    .visual-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .32;
+      background-image:
+        linear-gradient(30deg, rgba(0,104,117,.16) 12%, transparent 12.5%, transparent 87%, rgba(0,104,117,.16) 87.5%, rgba(0,104,117,.16)),
+        linear-gradient(150deg, rgba(0,104,117,.16) 12%, transparent 12.5%, transparent 87%, rgba(0,104,117,.16) 87.5%, rgba(0,104,117,.16)),
+        linear-gradient(30deg, rgba(0,104,117,.13) 12%, transparent 12.5%, transparent 87%, rgba(0,104,117,.13) 87.5%, rgba(0,104,117,.13));
+      background-size: 64px 112px;
+      background-position: 0 0, 0 0, 32px 56px;
+      mask-image: linear-gradient(130deg, transparent, #000 35%, #000 70%, transparent);
+    }
+    .visual-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(118deg, transparent 15%, rgba(255,255,255,.72) 38%, transparent 53%);
+      transform: translateX(-130%);
+      animation: glassSweep 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes glassSweep {
+      0%, 52% { transform: translateX(-130%); }
+      76%, 100% { transform: translateX(130%); }
+    }
+
+    .crystal-stage {
+      position: absolute;
+      inset: 7% 7% 13%;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 28px 30px rgba(0,104,117,.19));
+    }
+    .crystal {
+      position: relative;
+      width: min(68%, 315px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      animation: crystalFloat 5.6s ease-in-out infinite;
+    }
+    @keyframes crystalFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-11px) rotate(1deg); }
+    }
+    .crystal-ring {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(29% 3%, 71% 3%, 97% 29%, 97% 71%, 71% 97%, 29% 97%, 3% 71%, 3% 29%);
+      background: linear-gradient(140deg, rgba(255,255,255,.96), rgba(0,229,255,.25) 38%, rgba(0,104,117,.46) 76%, rgba(237,118,253,.25));
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.72), inset 0 0 34px rgba(0,104,117,.28);
+    }
+    .crystal-ring::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      clip-path: inherit;
+      background: rgba(255,255,255,.42);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: inset 0 0 34px rgba(0,229,255,.22);
+    }
+    .crystal-ring::after {
+      content: "";
+      position: absolute;
+      inset: 27%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #fff, var(--primary-soft) 34%, rgba(0,104,117,.35) 72%);
+      box-shadow: 0 0 35px rgba(0,229,255,.48), inset 0 0 16px #fff;
+    }
+    .root-word {
+      position: relative;
+      z-index: 3;
+      direction: rtl;
+      color: #004f58;
+      font-family: "Traditional Arabic", "Noto Naskh Arabic", "Segoe UI", serif;
+      font-size: clamp(56px, 7vw, 88px);
+      font-weight: 700;
+      text-shadow: 0 2px 0 #fff, 0 12px 24px rgba(0,104,117,.2);
+      transform: translateY(-2px);
+    }
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-bright);
+      box-shadow: 0 0 16px rgba(0,229,255,.9);
+      animation: particle 4s ease-in-out infinite;
+    }
+    .particle.p1 { top: 12%; left: 19%; }
+    .particle.p2 { top: 25%; right: 14%; width: 6px; height: 6px; animation-delay: -1.2s; background: var(--secondary-bright); }
+    .particle.p3 { bottom: 18%; right: 26%; width: 10px; height: 10px; animation-delay: -2.1s; background: var(--tertiary-bright); }
+    .particle.p4 { bottom: 28%; left: 13%; width: 5px; height: 5px; animation-delay: -.6s; }
+    @keyframes particle {
+      0%,100% { transform: translate(0,0) scale(.7); opacity: .4; }
+      50% { transform: translate(5px,-14px) scale(1.2); opacity: 1; }
+    }
+
+    .play-link {
+      position: absolute;
+      z-index: 5;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%,-50%);
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: rgba(255,255,255,.38);
+      border: 1px solid rgba(255,255,255,.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 18px 38px rgba(0,104,117,.2);
+      text-decoration: none;
+      transition: transform .25s ease;
+    }
+    .play-link::before {
+      content: "";
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary-bright), #5cf0ff);
+      box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(0,104,117,.25);
+    }
+    .play-link svg { position: absolute; width: 29px; height: 29px; margin-left: 3px; }
+    .play-link:hover { transform: translate(-50%,-50%) scale(1.1); }
+    .play-link:active { transform: translate(-50%,-50%) scale(.96); }
+
+    .preview-chip {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(23,28,31,.56);
+      backdrop-filter: blur(10px);
+      font: 800 10px/1 "Outfit", sans-serif;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .preview-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary-bright); box-shadow: 0 0 8px var(--primary-bright); }
+
+    .section {
+      position: relative;
+      padding: 78px 0;
+    }
+    .section-head {
+      max-width: 720px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 6px 16px;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      color: #514300;
+      background: linear-gradient(145deg, var(--tertiary-bright), #ffdc3f);
+      border: 1px solid rgba(255,255,255,.62);
+      box-shadow: 0 8px 20px rgba(112,93,0,.15), inset 0 1px 0 rgba(255,255,255,.65);
+      font: 800 11px/1 "Outfit", sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .section h2 {
+      color: var(--primary);
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: -.035em;
+    }
+    .section-head p {
+      margin: 15px auto 0;
+      color: var(--ink-soft);
+      font-size: 17px;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 22px;
+    }
+    .module-card {
+      position: relative;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 32px 26px 26px;
+      border-radius: var(--radius-lg);
+      background: var(--glass);
+      border: 2px solid rgba(255,255,255,.88);
+      box-shadow: var(--shadow-card), inset 1px 1px 0 #fff, inset -2px -2px 0 rgba(107,122,125,.12);
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .module-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 5px;
+      background: var(--accent);
+      opacity: .28;
+    }
+    .module-card:hover { transform: translateY(-8px); }
+    .module-card.note { --accent: var(--primary-bright); }
+    .module-card.quiz { --accent: var(--secondary-bright); box-shadow: var(--shadow-card), var(--shadow-purple), inset 1px 1px 0 #fff, inset -2px -2px 0 rgba(107,122,125,.12); }
+    .module-card.diagram { --accent: var(--tertiary-bright); box-shadow: var(--shadow-card), var(--shadow-yellow), inset 1px 1px 0 #fff, inset -2px -2px 0 rgba(107,122,125,.12); }
+
+    .module-icon {
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      border-radius: 30px;
+      margin-bottom: 24px;
+      color: var(--primary);
+      background: rgba(156,240,255,.46);
+      box-shadow: inset 7px 7px 16px rgba(0,104,117,.09), inset -7px -7px 16px rgba(255,255,255,.8), 0 12px 24px rgba(0,104,117,.11);
+    }
+    .quiz .module-icon { color: var(--secondary); background: rgba(249,171,255,.35); box-shadow: inset 7px 7px 16px rgba(154,37,174,.09), inset -7px -7px 16px rgba(255,255,255,.8), 0 12px 24px rgba(154,37,174,.11); }
+    .diagram .module-icon { color: var(--tertiary); background: rgba(255,225,112,.45); box-shadow: inset 7px 7px 16px rgba(112,93,0,.09), inset -7px -7px 16px rgba(255,255,255,.8), 0 12px 24px rgba(112,93,0,.11); }
+    .module-icon svg { width: 38px; height: 38px; }
+    .module-card h3 { color: var(--primary); font-size: 23px; }
+    .module-card.quiz h3 { color: var(--secondary); }
+    .module-card.diagram h3 { color: var(--tertiary); }
+    .module-card p { margin: 14px 0 22px; color: var(--ink-soft); }
+    .module-card .btn { margin-top: auto; min-height: 46px; padding: 10px 18px; font-size: 14px; }
+
+    .workflow-wrap {
+      padding: 36px;
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,.5);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 #fff;
+    }
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0,1fr));
+      gap: 14px;
+      counter-reset: item;
+    }
+    .workflow-step {
+      position: relative;
+      min-height: 190px;
+      padding: 22px 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.76);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(0,104,117,.07);
+      counter-increment: item;
+    }
+    .workflow-step::before {
+      content: counter(item, decimal-leading-zero);
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      font: 800 13px/1 "Outfit", sans-serif;
+      box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(0,104,117,.12);
+    }
+    .workflow-step:nth-child(2)::before { color: var(--secondary); background: var(--secondary-soft); }
+    .workflow-step:nth-child(3)::before { color: var(--tertiary); background: var(--tertiary-soft); }
+    .workflow-step:nth-child(4)::before { color: #854000; background: #ffdcc3; }
+    .workflow-step:nth-child(5)::before { color: #375300; background: #c9f18e; }
+    .workflow-step h3 { font-size: 18px; color: var(--primary); margin-bottom: 9px; }
+    .workflow-step p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+    .progress-card {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      min-height: 430px;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: var(--glass-strong);
+      border: 2px solid rgba(255,255,255,.88);
+      box-shadow: 0 28px 64px rgba(0,104,117,.17), var(--shadow-purple), inset 1px 1px 0 #fff;
+    }
+    .progress-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(237,118,253,.32), transparent 34%),
+        radial-gradient(circle at 25% 72%, rgba(0,229,255,.31), transparent 38%),
+        linear-gradient(145deg, #dff6f9, #eaf0f5);
+    }
+    .progress-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(0,104,117,.15) 1px, transparent 1px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(145deg, #000, transparent 74%);
+    }
+    .phone {
+      position: relative;
+      width: 175px;
+      height: 340px;
+      padding: 11px;
+      border-radius: 34px;
+      background: #182125;
+      box-shadow: 18px 26px 45px rgba(0,53,60,.25), -10px -12px 30px rgba(255,255,255,.7);
+      transform: rotate(5deg);
+      animation: phoneFloat 6s ease-in-out infinite;
+    }
+    @keyframes phoneFloat { 0%,100% { transform: rotate(5deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-9px); } }
+    .phone::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 7px;
+      left: 50%;
+      width: 64px;
+      height: 18px;
+      transform: translateX(-50%);
+      border-radius: 0 0 14px 14px;
+      background: #182125;
+    }
+    .phone-screen {
+      height: 100%;
+      overflow: hidden;
+      border-radius: 25px;
+      padding: 27px 12px 14px;
+      background: linear-gradient(160deg, #f8fdff, #edf4f6);
+    }
+    .phone-title { color: var(--primary); font: 800 11px/1.2 "Outfit", sans-serif; }
+    .phone-sub { color: var(--ink-soft); font-size: 7px; margin-top: 4px; }
+    .ring-chart {
+      width: 92px;
+      height: 92px;
+      margin: 18px auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--primary-bright) 0 76%, #dde7e9 76% 100%);
+      box-shadow: 0 8px 22px rgba(0,104,117,.16);
+    }
+    .ring-chart::before {
+      content: "76%";
+      width: 67px;
+      height: 67px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: var(--primary);
+      font: 800 17px/1 "Outfit", sans-serif;
+    }
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mini-tile { height: 50px; padding: 7px; border-radius: 12px; background: #fff; box-shadow: 0 5px 13px rgba(0,104,117,.08); }
+    .mini-tile b { display: block; color: var(--secondary); font: 800 12px/1 "Outfit", sans-serif; }
+    .mini-tile span { color: var(--ink-soft); font-size: 6px; }
+    .badge-orbit {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 21px;
+      color: var(--secondary);
+      background: rgba(255,255,255,.82);
+      border: 1px solid #fff;
+      box-shadow: 0 14px 30px rgba(154,37,174,.15);
+    }
+    .badge-orbit svg { width: 28px; height: 28px; }
+    .badge-orbit.one { left: 13%; top: 20%; transform: rotate(-8deg); }
+    .badge-orbit.two { right: 11%; bottom: 18%; color: var(--tertiary); transform: rotate(9deg); }
+
+    .progress-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(32px, 6vw, 70px);
+    }
+    .round-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(145deg, var(--secondary-bright), var(--secondary));
+      box-shadow: 0 12px 26px rgba(154,37,174,.25), inset 0 1px 0 rgba(255,255,255,.38);
+      margin-bottom: 24px;
+    }
+    .round-icon svg { width: 25px; height: 25px; }
+    .progress-copy h2 { color: var(--primary); font-size: clamp(30px,4vw,48px); letter-spacing: -.035em; }
+    .progress-copy p { color: var(--ink-soft); font-size: 17px; margin: 18px 0 28px; }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: none;
+      transition: gap .2s ease;
+    }
+    .text-link:hover { gap: 13px; }
+    .text-link svg { width: 19px; height: 19px; }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+    }
+    .resource-link {
+      display: grid;
+      grid-template-columns: 48px minmax(0,1fr) 34px;
+      gap: 14px;
+      align-items: center;
+      min-height: 90px;
+      padding: 16px;
+      border-radius: 24px;
+      text-decoration: none;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.92);
+      box-shadow: inset 0 1px 0 #fff, 0 9px 24px rgba(0,104,117,.07);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .resource-link:hover { transform: translateY(-4px); border-color: rgba(0,229,255,.75); box-shadow: var(--shadow-soft); }
+    .resource-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      color: var(--primary);
+      background: rgba(156,240,255,.55);
+    }
+    .resource-icon svg { width: 24px; height: 24px; }
+    .resource-link strong { display: block; color: var(--primary); font: 800 15px/1.3 "Outfit", sans-serif; overflow-wrap: anywhere; }
+    .resource-link span { display: block; margin-top: 5px; color: var(--ink-soft); font-size: 12px; }
+    .resource-arrow { color: var(--primary); width: 20px; }
+
+    .github-note {
+      margin-top: 22px;
+      padding: 22px 24px;
+      border-radius: 24px;
+      color: #504300;
+      background: rgba(255,225,112,.44);
+      border: 1px solid rgba(255,255,255,.86);
+      box-shadow: inset 0 1px 0 #fff, 0 10px 26px rgba(112,93,0,.08);
+    }
+    .github-note strong { font-family: "Outfit", sans-serif; }
+
+    .site-footer {
+      padding: 44px 0 20px;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+    .site-footer strong { color: var(--primary); font-family: "Outfit", sans-serif; }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 120;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(470px, calc(100% - 28px));
+      min-height: 74px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      gap: 4px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(246,250,254,.76);
+      backdrop-filter: blur(18px) saturate(1.25);
+      -webkit-backdrop-filter: blur(18px) saturate(1.25);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 18px 46px rgba(0,104,117,.22), inset 0 1px 0 #fff;
+    }
+    .bottom-nav a {
+      position: relative;
+      min-height: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-family: "Outfit", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      transition: transform .22s ease, background .22s ease, color .22s ease, box-shadow .22s ease;
+    }
+    .bottom-nav a svg { width: 22px; height: 22px; }
+    .bottom-nav a:hover { background: rgba(223,227,231,.55); }
+    .bottom-nav a.active {
+      color: #004f58;
+      background: linear-gradient(145deg, #65f0ff, var(--primary-bright));
+      box-shadow: 0 9px 22px rgba(0,104,117,.2), inset 0 1px 0 rgba(255,255,255,.75);
+      transform: scale(1.05);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(23,28,31,.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(480px,100%);
+      max-height: min(700px, calc(100vh - 40px));
+      overflow: auto;
+      padding: 26px;
+      border-radius: 32px;
+      background: rgba(255,255,255,.91);
+      border: 1px solid rgba(255,255,255,.95);
+      box-shadow: 0 30px 80px rgba(0,53,60,.26), inset 0 1px 0 #fff;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .modal h2 { color: var(--primary); font-size: 27px; }
+    .modal-close { width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer; color: var(--ink-soft); background: var(--surface-high); display: grid; place-items: center; }
+    .settings-list { display: grid; gap: 12px; }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(240,244,248,.82);
+      box-shadow: inset 4px 4px 10px rgba(107,122,125,.08), inset -4px -4px 10px #fff;
+    }
+    .setting-row strong { display: block; color: var(--primary); font-family: "Outfit", sans-serif; }
+    .setting-row span { color: var(--ink-soft); font-size: 12px; }
+    .switch { position: relative; width: 54px; height: 31px; flex: 0 0 auto; }
+    .switch input { position: absolute; opacity: 0; pointer-events: none; }
+    .switch-track { position: absolute; inset: 0; border-radius: 999px; background: #c9d5d8; box-shadow: inset 3px 3px 7px rgba(0,0,0,.09); transition: background .2s ease; cursor: pointer; }
+    .switch-track::after { content: ""; position: absolute; top: 4px; left: 4px; width: 23px; height: 23px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.18); transition: transform .2s ease; }
+    .switch input:checked + .switch-track { background: var(--primary-bright); }
+    .switch input:checked + .switch-track::after { transform: translateX(23px); }
+    .font-controls { display: flex; gap: 6px; }
+    .font-controls button { width: 40px; height: 38px; border: 0; border-radius: 13px; cursor: pointer; color: var(--primary); background: #fff; box-shadow: 0 5px 13px rgba(0,104,117,.1); font-weight: 800; }
+
+    .high-contrast {
+      --surface: #fff;
+      --surface-low: #fff;
+      --ink: #000;
+      --ink-soft: #111;
+      --primary: #004d57;
+      --secondary: #750085;
+      --outline: #4d4d4d;
+      --glass: rgba(255,255,255,.96);
+      --glass-strong: #fff;
+    }
+    .large-text { font-size: 112.5%; }
+    .large-text .resource-link span, .large-text .workflow-step p, .large-text .quick-stat span { font-size: .82rem; }
+
+    :focus-visible { outline: 3px solid var(--secondary-bright); outline-offset: 3px; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; text-align: center; min-height: 0; }
+      .hero-copy { order: 2; }
+      .hero-visual { order: 1; min-height: 430px; }
+      .hero h1, .lead, .quick-stats { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .module-grid { grid-template-columns: 1fr; max-width: 720px; margin: 0 auto; }
+      .module-card { min-height: 0; }
+      .workflow { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .workflow-step:last-child { grid-column: 1 / -1; }
+      .progress-card { grid-template-columns: 1fr; }
+      .progress-art { min-height: 420px; }
+      .progress-copy { text-align: center; align-items: center; }
+    }
+
+    @media (max-width: 680px) {
+      :root { --header-h: 64px; }
+      body { padding-bottom: 106px; }
+      main { width: min(100% - 28px, var(--container)); padding-top: calc(var(--header-h) + 20px); }
+      .topbar { padding: 8px 14px; }
+      .brand { font-size: 17px; }
+      .brand small { display: none; }
+      .icon-button { width: 40px; height: 40px; }
+      .hero { gap: 20px; padding: 12px 0 52px; }
+      .hero-visual { min-height: 310px; }
+      .visual-card { width: 100%; max-width: 420px; border-radius: 30px; transform: none; }
+      .hero h1 { font-size: clamp(37px, 11vw, 54px); }
+      .hero h1 span { text-decoration-thickness: 4px; }
+      .lead { font-size: 16px; line-height: 1.7; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .quick-stats { grid-template-columns: repeat(3, 1fr); }
+      .quick-stat { min-height: 72px; padding: 12px 8px; }
+      .quick-stat strong { font-size: 21px; }
+      .quick-stat span { font-size: 10px; }
+      .section { padding: 58px 0; }
+      .section-head { margin-bottom: 30px; }
+      .section h2 { font-size: 32px; }
+      .workflow-wrap { padding: 18px; border-radius: 30px; }
+      .workflow { grid-template-columns: 1fr; }
+      .workflow-step:last-child { grid-column: auto; }
+      .progress-card { border-radius: 30px; }
+      .progress-art { min-height: 370px; }
+      .phone { width: 153px; height: 297px; }
+      .ring-chart { width: 78px; height: 78px; }
+      .ring-chart::before { width: 57px; height: 57px; }
+      .progress-copy { padding: 32px 24px 38px; }
+      .resource-grid { grid-template-columns: 1fr; }
+      .resource-link { grid-template-columns: 44px minmax(0,1fr) 24px; }
+      .resource-icon { width: 44px; height: 44px; }
+      .bottom-nav { min-height: 68px; bottom: max(10px, env(safe-area-inset-bottom)); }
+      .bottom-nav a { min-height: 50px; }
+      .preview-chip { right: 12px; bottom: 12px; font-size: 8px; }
+      .play-link { width: 72px; height: 72px; }
+      .play-link::before { width: 51px; height: 51px; }
+      .root-word { font-size: 56px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+    .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+    @media print {
+      .topbar, .bottom-nav, .hero-actions, .settings, .modal-backdrop { display: none !important; }
+      body { padding: 0; background: #fff; }
+      main { width: 100%; padding: 0; }
+      .hero { min-height: 0; }
+      .module-card, .progress-card, .workflow-wrap { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#kandungan">Langkau ke kandungan utama</a>
+
+  <header class="topbar" aria-label="Bar aplikasi">
+    <button class="icon-button" id="profileButton" type="button" aria-label="Lihat ringkasan pembelajaran" title="Ringkasan pembelajaran">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.5-4 2.8-6 6.5-6s6 2 6.5 6"/></svg>
+    </button>
+    <a class="brand" href="#mula" aria-label="HAFALAN, kembali ke halaman utama">HAFALAN <small>Al-Quran</small></a>
+    <button class="icon-button settings" id="settingsButton" type="button" aria-label="Buka tetapan" title="Tetapan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+    </button>
+  </header>
+
+  <main id="kandungan">
+    <section class="hero" id="mula" aria-labelledby="heroTitle">
+      <div class="orb one" aria-hidden="true"></div>
+      <div class="orb two" aria-hidden="true"></div>
+      <div class="orb three" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">250 kata dasar utama</p>
+        <h1 id="heroTitle">Kuasai Kata Dasar Al-Quran dengan <span>Mudah &amp; Interaktif</span></h1>
+        <p class="lead">Terokai keindahan bahasa Al-Quran melalui nota yang jelas, diagram visual yang mudah diingati dan kuiz gamifikasi yang menyeronokkan.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="diagram/index.html">
+            Mula Belajar Sekarang
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="kuiz/index.html">
+            Cuba Kuiz
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h8a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M9 9h6M9 13h4"/></svg>
+          </a>
+        </div>
+
+        <div class="quick-stats" aria-label="Ringkasan kandungan aplikasi">
+          <div class="quick-stat"><strong>250</strong><span>Kata dasar</span></div>
+          <div class="quick-stat"><strong>1,500</strong><span>Soalan kuiz</span></div>
+          <div class="quick-stat"><strong>1,000</strong><span>Diagram visual</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Pratonton visual kata dasar Al-Quran">
+        <div class="visual-card">
+          <div class="crystal-stage" aria-hidden="true">
+            <div class="crystal">
+              <div class="crystal-ring"></div>
+              <div class="root-word" lang="ar">ك ت ب</div>
+              <i class="particle p1"></i><i class="particle p2"></i><i class="particle p3"></i><i class="particle p4"></i>
+            </div>
+          </div>
+          <a class="play-link" href="diagram/index.html" aria-label="Buka pratonton diagram interaktif">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 7 8 5-8 5V7Z"/></svg>
+          </a>
+          <span class="preview-chip">Pratonton interaktif</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="komponen" aria-labelledby="componentTitle">
+      <div class="section-head">
+        <span class="section-label">Langkah mudah</span>
+        <h2 id="componentTitle">Cara Pembelajaran Berfungsi</h2>
+        <p>Tiga komponen saling melengkapi untuk membantu anda memahami, melihat dan menguji penguasaan kata dasar.</p>
+      </div>
+
+      <div class="module-grid">
+        <article class="module-card note">
+          <div class="module-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M8 4v16M11 8h5M11 12h5"/></svg>
+          </div>
+          <h3>1. Baca Nota</h3>
+          <p>Fahami maksud kata dasar, bentuk terbitan, contoh ayat Al-Quran dan petua hafalan yang ringkas.</p>
+          <a class="btn btn-secondary" href="nota/index.html">Buka Nota</a>
+        </article>
+
+        <article class="module-card quiz">
+          <div class="module-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h.01M11 9h5M8 13h.01M11 13h5M8 17h.01M11 17h3"/></svg>
+          </div>
+          <h3>2. Uji dengan Kuiz</h3>
+          <p>Pilih tahap mudah, sederhana atau sukar dan terima maklum balas segera untuk setiap jawapan.</p>
+          <a class="btn btn-secondary" href="kuiz/index.html">Masuk Kuiz</a>
+        </article>
+
+        <article class="module-card diagram">
+          <div class="module-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M12 9v3M6 15v-3h12v3"/></svg>
+          </div>
+          <h3>3. Teroka Diagram</h3>
+          <p>Lihat peta semantik, kad ayat, perkembangan morfologi dan bandingan kata dalam satu tempat.</p>
+          <a class="btn btn-secondary" href="diagram/index.html">Lihat Diagram</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="workflow" aria-labelledby="workflowTitle">
+      <div class="section-head">
+        <span class="section-label">Rutin hafalan</span>
+        <h2 id="workflowTitle">Aliran Pembelajaran 5 Langkah</h2>
+        <p>Gunakan urutan ini untuk pembelajaran yang lebih teratur dan pengulangan berjarak.</p>
+      </div>
+      <div class="workflow-wrap">
+        <div class="workflow">
+          <article class="workflow-step"><h3>Baca</h3><p>Kenali makna utama dan bentuk kata yang berkaitan.</p></article>
+          <article class="workflow-step"><h3>Visualkan</h3><p>Hubungkan kata dengan imej, bentuk dan konteks ayat.</p></article>
+          <article class="workflow-step"><h3>Uji</h3><p>Jawab kuiz mengikut tahap kesukaran yang sesuai.</p></article>
+          <article class="workflow-step"><h3>Semak</h3><p>Kembali kepada nota bagi bahagian yang belum dikuasai.</p></article>
+          <article class="workflow-step"><h3>Ulang</h3><p>Ulang latihan selepas beberapa hari untuk ingatan jangka panjang.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kemajuan" aria-labelledby="progressTitle">
+      <div class="progress-card">
+        <div class="progress-art" aria-hidden="true">
+          <span class="badge-orbit one">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+          </span>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-title">Kemajuan Hafalan</div>
+              <div class="phone-sub">Minggu ini</div>
+              <div class="ring-chart"></div>
+              <div class="mini-grid">
+                <div class="mini-tile"><b>38</b><span>Kata dikuasai</span></div>
+                <div class="mini-tile"><b>12</b><span>Lencana</span></div>
+                <div class="mini-tile"><b>86%</b><span>Ketepatan</span></div>
+                <div class="mini-tile"><b>7</b><span>Hari aktif</span></div>
+              </div>
+            </div>
+          </div>
+          <span class="badge-orbit two">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 15 9l6 .9-4.5 4.4 1.1 6.2L12 17.6l-5.6 2.9 1.1-6.2L3 9.9 9 9l3-6Z"/></svg>
+          </span>
+        </div>
+        <div class="progress-copy">
+          <div class="round-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/><path d="m4 8 5-3 5 2 6-4"/></svg>
+          </div>
+          <h2 id="progressTitle">Bina Kemajuan Sedikit Demi Sedikit</h2>
+          <p>Mulakan dengan satu kata dasar, teroka diagramnya, kemudian jawab kuiz. Kemajuan kecil yang konsisten membantu anda mengenali perkataan Al-Quran dengan lebih yakin.</p>
+          <a class="text-link" href="diagram/index.html">
+            Mulakan dengan kata pertama
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dokumen" aria-labelledby="resourceTitle">
+      <div class="section-head">
+        <span class="section-label">Sumber projek</span>
+        <h2 id="resourceTitle">Dokumen dan Panduan</h2>
+        <p>Akses dokumen rujukan yang digunakan untuk membina dan menyemak aplikasi.</p>
+      </div>
+      <div class="resource-grid">
+        <a class="resource-link" href="dokumen/README_MASTER.md">
+          <span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h10l4 4v14H5V3Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg></span>
+          <span><strong>README_MASTER.md</strong><span>Gambaran keseluruhan, panduan mula cepat dan metrik projek.</span></span>
+          <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="resource-link" href="nota/SUMBER_DAN_KAEDAH_SEMAKAN.txt">
+          <span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a3 3 0 0 1 3-3h12v18H7a3 3 0 0 0-3 3V5Z"/><path d="M8 7h7M8 11h7"/></svg></span>
+          <span><strong>Sumber dan Kaedah Semakan</strong><span>Kaedah yang digunakan untuk menyemak kandungan dan ayat.</span></span>
+          <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="resource-link" href="nota/Nota_250_Kata_Dasar_Al_Quran_Disemak.md">
+          <span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4V4Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          <span><strong>Data Nota 250 Kata Dasar</strong><span>Fail sumber nota lengkap yang digunakan dalam aplikasi interaktif.</span></span>
+          <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="resource-link" href="nota/Laporan_Semakan_Ayat_250_Kata_Dasar.csv">
+          <span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2h7l5 5v15H7V2Z"/><path d="M14 2v6h5M10 13h6M10 17h4"/></svg></span>
+          <span><strong>Laporan Semakan Ayat</strong><span>Rekod semakan ayat bagi 250 kata dasar dalam format CSV.</span></span>
+          <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="github-note" id="github">
+        <strong>Siap untuk GitHub Pages:</strong> muat naik keseluruhan folder aplikasi ini tanpa mengubah struktur <code>nota/</code>, <code>kuiz/</code>, <code>diagram/</code> dan <code>dokumen/</code>. Kemudian aktifkan GitHub Pages pada branch <code>main</code> dan folder <code>/root</code>.
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>HAFALAN</strong> · Pembelajaran 250 kata dasar Al-Quran yang tersusun, ceria dan mudah dicapai.
+    </footer>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi pembelajaran utama">
+    <a href="nota/index.html" aria-label="Buka nota">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg>
+      <span>Nota</span>
+    </a>
+    <a href="kuiz/index.html" aria-label="Buka kuiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h.01M11 9h5M8 13h.01M11 13h5"/></svg>
+      <span>Kuiz</span>
+    </a>
+    <a class="active" href="diagram/index.html" aria-label="Buka diagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M12 9v3M6 15v-3h12v3"/></svg>
+      <span>Diagram</span>
+    </a>
+  </nav>
+
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Tetapan Paparan</h2>
+        <button class="modal-close" id="closeSettings" type="button" aria-label="Tutup tetapan">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <div><strong>Saiz teks</strong><span>Laraskan saiz teks seluruh halaman.</span></div>
+          <div class="font-controls" aria-label="Kawalan saiz teks">
+            <button id="fontNormal" type="button" aria-label="Saiz teks biasa">A</button>
+            <button id="fontLarge" type="button" aria-label="Saiz teks besar">A+</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div><strong>Kontras tinggi</strong><span>Tingkatkan perbezaan warna teks dan latar.</span></div>
+          <label class="switch">
+            <input id="contrastToggle" type="checkbox" aria-label="Aktifkan kontras tinggi">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div><strong>Kurangkan animasi</strong><span>Hentikan gerakan hiasan dan peralihan.</span></div>
+          <label class="switch">
+            <input id="motionToggle" type="checkbox" aria-label="Kurangkan animasi">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="profileTitle">Ringkasan Pembelajaran</h2>
+        <button class="modal-close" id="closeProfile" type="button" aria-label="Tutup ringkasan">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row"><div><strong>250 kata dasar</strong><span>Kandungan lengkap tersedia untuk diterokai.</span></div><span aria-hidden="true">📚</span></div>
+        <div class="setting-row"><div><strong>3 kaedah belajar</strong><span>Nota, kuiz dan diagram visual.</span></div><span aria-hidden="true">✨</span></div>
+        <div class="setting-row"><div><strong>Cadangan hari ini</strong><span>Mulakan dengan kata dasar ق-و-ل dan jawab kuiz mudah.</span></div><span aria-hidden="true">🎯</span></div>
+      </div>
+      <a class="btn btn-primary" style="width:100%;margin-top:18px" href="diagram/index.html">Mula Belajar</a>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const body = document.body;
+      const settingsModal = document.getElementById('settingsModal');
+      const profileModal = document.getElementById('profileModal');
+      const settingsButton = document.getElementById('settingsButton');
+      const profileButton = document.getElementById('profileButton');
+      const closeSettings = document.getElementById('closeSettings');
+      const closeProfile = document.getElementById('closeProfile');
+      const contrastToggle = document.getElementById('contrastToggle');
+      const motionToggle = document.getElementById('motionToggle');
+      const fontNormal = document.getElementById('fontNormal');
+      const fontLarge = document.getElementById('fontLarge');
+      let lastFocus = null;
+
+      const store = {
+        get(key, fallback = 'false') {
+          try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+        },
+        set(key, value) {
+          try { localStorage.setItem(key, value); } catch {}
+        }
+      };
+
+      function openModal(modal) {
+        lastFocus = document.activeElement;
+        modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add('open'));
+        modal.querySelector('button, a, input')?.focus();
+        body.style.overflow = 'hidden';
+      }
+
+      function closeModal(modal) {
+        modal.classList.remove('open');
+        modal.hidden = true;
+        body.style.overflow = '';
+        lastFocus?.focus();
+      }
+
+      settingsButton.addEventListener('click', () => openModal(settingsModal));
+      profileButton.addEventListener('click', () => openModal(profileModal));
+      closeSettings.addEventListener('click', () => closeModal(settingsModal));
+      closeProfile.addEventListener('click', () => closeModal(profileModal));
+
+      [settingsModal, profileModal].forEach(modal => {
+        modal.addEventListener('click', event => {
+          if (event.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        if (!settingsModal.hidden) closeModal(settingsModal);
+        if (!profileModal.hidden) closeModal(profileModal);
+      });
+
+      function applyPrefs() {
+        const contrast = store.get('hafalan-contrast') === 'true';
+        const motion = store.get('hafalan-motion') === 'true';
+        const largeText = store.get('hafalan-large-text') === 'true';
+        body.classList.toggle('high-contrast', contrast);
+        body.classList.toggle('reduce-motion', motion);
+        body.classList.toggle('large-text', largeText);
+        contrastToggle.checked = contrast;
+        motionToggle.checked = motion;
+      }
+
+      contrastToggle.addEventListener('change', () => {
+        store.set('hafalan-contrast', String(contrastToggle.checked));
+        applyPrefs();
+      });
+      motionToggle.addEventListener('change', () => {
+        store.set('hafalan-motion', String(motionToggle.checked));
+        applyPrefs();
+      });
+      fontNormal.addEventListener('click', () => {
+        store.set('hafalan-large-text', 'false');
+        applyPrefs();
+      });
+      fontLarge.addEventListener('click', () => {
+        store.set('hafalan-large-text', 'true');
+        applyPrefs();
+      });
+
+      applyPrefs();
+    })();
+  </script>
+</body>
+</html>

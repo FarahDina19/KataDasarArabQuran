@@ -1,0 +1,22 @@
+LAPORAN UJIAN KUIZ CAMPURAN
+
+Jumlah aktiviti: 1,500
+Jumlah kata dasar: 250
+Agihan kaedah:
+- Pilihan pantas: 250
+- Seret dan lepas: 250
+- Padanan tiga pasangan: 250
+- Klasifikasi tema: 250
+- Pengelasan morfologi: 250
+- Detektif keluarga kata: 250
+
+Ujian automatik:
+- Sintaks JavaScript: LULUS
+- Struktur 1,500 aktiviti: LULUS
+- Setiap pilihan tunggal mempunyai 4 pilihan dan 1 jawapan betul: LULUS
+- Semua aktiviti padanan mempunyai 3 makna unik: LULUS
+- Semua kategori morfologi mengandungi jawapan sebenar: LULUS
+- Semua aktiviti keluarga kata mempunyai pilihan unik: LULUS
+- Kitaran 6 kaedah pada desktop: LULUS (60 XP)
+- Kaedah sentuh seret/lepas pada telefon: LULUS
+- Ralat konsol/pelayar semasa ujian: TIADA

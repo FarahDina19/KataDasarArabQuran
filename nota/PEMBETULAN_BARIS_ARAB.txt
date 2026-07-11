@@ -1,0 +1,10 @@
+PEMBETULAN BARIS ARAB
+
+1. Kata dasar seperti ق-و-ل dikekalkan tanpa baris kerana ia ialah kod tiga huruf asal, bukan satu perkataan.
+2. Setiap unit kini memaparkan bacaan nama huruf yang berbaris, contohnya:
+   قَافٌ، وَاوٌ، لَامٌ
+3. Label “Kata sauh” diganti dengan “Bacaan contoh Qurani”.
+4. Bacaan contoh dipilih daripada bentuk Qurani sebenar yang sudah berbaris dalam jadual unit.
+5. Ayat Al-Quran asal tidak diubah.
+
+Jumlah unit dikemas kini: 250

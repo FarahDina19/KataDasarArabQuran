@@ -266,7 +266,6 @@
       border: 1px solid rgba(255,255,255,.28);
       box-shadow: 0 13px 28px rgba(0,104,117,.27), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,58,66,.24);
     }
-    .btn-soon { opacity: .55; cursor: default; pointer-events: none; }
     .btn-secondary {
       color: var(--primary);
       background: rgba(255,255,255,.76);
@@ -998,26 +997,22 @@
       <div class="hero-copy">
         <p class="eyebrow">250 kata dasar utama</p>
         <h1 id="heroTitle">Kuasai Kata Dasar Al-Quran dengan <span>Mudah &amp; Interaktif</span></h1>
-        <p class="lead">Terokai keindahan bahasa Al-Quran melalui diagram visual yang mudah diingati. Nota dan kuiz interaktif akan ditambah tidak lama lagi.</p>
+        <p class="lead">Terokai keindahan bahasa Al-Quran melalui nota yang jelas, diagram visual yang mudah diingati dan kuiz gamifikasi yang menyeronokkan.</p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="diagram/index.html">
             Mula Belajar Sekarang
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-<!-- SOROK SEMENTARA: aktifkan semula bila folder kuiz/ dimuat naik
           <a class="btn btn-secondary" href="kuiz/index.html">
             Cuba Kuiz
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h8a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M9 9h6M9 13h4"/></svg>
           </a>
--->
         </div>
 
         <div class="quick-stats" aria-label="Ringkasan kandungan aplikasi">
           <div class="quick-stat"><strong>250</strong><span>Kata dasar</span></div>
-<!-- SOROK SEMENTARA: aktifkan semula bila folder kuiz/ dimuat naik
           <div class="quick-stat"><strong>1,500</strong><span>Soalan kuiz</span></div>
--->
           <div class="quick-stat"><strong>1,000</strong><span>Diagram visual</span></div>
         </div>
       </div>
@@ -1053,7 +1048,7 @@
           </div>
           <h3>1. Baca Nota</h3>
           <p>Fahami maksud kata dasar, bentuk terbitan, contoh ayat Al-Quran dan petua hafalan yang ringkas.</p>
-          <span class="btn btn-secondary btn-soon" aria-disabled="true">Akan datang</span>
+          <a class="btn btn-secondary" href="nota/index.html">Buka Nota</a>
         </article>
 
         <article class="module-card quiz">
@@ -1062,7 +1057,7 @@
           </div>
           <h3>2. Uji dengan Kuiz</h3>
           <p>Pilih tahap mudah, sederhana atau sukar dan terima maklum balas segera untuk setiap jawapan.</p>
-          <span class="btn btn-secondary btn-soon" aria-disabled="true">Akan datang</span>
+          <a class="btn btn-secondary" href="kuiz/index.html">Masuk Kuiz</a>
         </article>
 
         <article class="module-card diagram">
@@ -1102,7 +1097,7 @@
           <div class="phone">
             <div class="phone-screen">
               <div class="phone-title">Kemajuan Hafalan</div>
-              <div class="phone-sub">Contoh paparan</div>
+              <div class="phone-sub">Minggu ini</div>
               <div class="ring-chart"></div>
               <div class="mini-grid">
                 <div class="mini-tile"><b>38</b><span>Kata dikuasai</span></div>
@@ -1121,7 +1116,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/><path d="m4 8 5-3 5 2 6-4"/></svg>
           </div>
           <h2 id="progressTitle">Bina Kemajuan Sedikit Demi Sedikit</h2>
-          <p>Mulakan dengan satu kata dasar, teroka diagramnya, kemudian ulang kaji keesokan harinya. Kemajuan kecil yang konsisten membantu anda mengenali perkataan Al-Quran dengan lebih yakin.</p>
+          <p>Mulakan dengan satu kata dasar, teroka diagramnya, kemudian jawab kuiz. Kemajuan kecil yang konsisten membantu anda mengenali perkataan Al-Quran dengan lebih yakin.</p>
           <a class="text-link" href="diagram/index.html">
             Mulakan dengan kata pertama
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1137,36 +1132,30 @@
         <p>Akses dokumen rujukan yang digunakan untuk membina dan menyemak aplikasi.</p>
       </div>
       <div class="resource-grid">
-<!-- SOROK SEMENTARA: aktifkan semula bila folder dokumen/ dimuat naik
         <a class="resource-link" href="dokumen/README_MASTER.md">
           <span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h10l4 4v14H5V3Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg></span>
           <span><strong>README_MASTER.md</strong><span>Gambaran keseluruhan, panduan mula cepat dan metrik projek.</span></span>
           <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
--->
-<!-- SOROK SEMENTARA: aktifkan semula bila folder nota/ dimuat naik
         <a class="resource-link" href="nota/SUMBER_DAN_KAEDAH_SEMAKAN.txt">
           <span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a3 3 0 0 1 3-3h12v18H7a3 3 0 0 0-3 3V5Z"/><path d="M8 7h7M8 11h7"/></svg></span>
           <span><strong>Sumber dan Kaedah Semakan</strong><span>Kaedah yang digunakan untuk menyemak kandungan dan ayat.</span></span>
           <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
--->
-        <a class="resource-link" href="diagram/Nota_250_Kata_Dasar_Al_Quran_Disemak.md">
+        <a class="resource-link" href="nota/Nota_250_Kata_Dasar_Al_Quran_Disemak.md">
           <span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4V4Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
           <span><strong>Data Nota 250 Kata Dasar</strong><span>Fail sumber nota lengkap yang digunakan dalam aplikasi interaktif.</span></span>
           <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="resource-link" href="diagram/Laporan_Semakan_Ayat_250_Kata_Dasar.csv">
+        <a class="resource-link" href="nota/Laporan_Semakan_Ayat_250_Kata_Dasar.csv">
           <span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2h7l5 5v15H7V2Z"/><path d="M14 2v6h5M10 13h6M10 17h4"/></svg></span>
           <span><strong>Laporan Semakan Ayat</strong><span>Rekod semakan ayat bagi 250 kata dasar dalam format CSV.</span></span>
           <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-<!-- Nota pembangun, disorok daripada pengguna:
       <div class="github-note" id="github">
         <strong>Siap untuk GitHub Pages:</strong> muat naik keseluruhan folder aplikasi ini tanpa mengubah struktur <code>nota/</code>, <code>kuiz/</code>, <code>diagram/</code> dan <code>dokumen/</code>. Kemudian aktifkan GitHub Pages pada branch <code>main</code> dan folder <code>/root</code>.
       </div>
--->
     </section>
 
     <footer class="site-footer">
@@ -1175,7 +1164,6 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Navigasi pembelajaran utama">
-<!-- SOROK SEMENTARA: aktifkan semula bila folder nota dan kuiz/ dimuat naik
     <a href="nota/index.html" aria-label="Buka nota">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg>
       <span>Nota</span>
@@ -1184,18 +1172,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h.01M11 9h5M8 13h.01M11 13h5"/></svg>
       <span>Kuiz</span>
     </a>
--->
-    <a href="#mula" aria-label="Ke atas halaman utama">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4v-9Z"/></svg>
-      <span>Utama</span>
-    </a>
     <a class="active" href="diagram/index.html" aria-label="Buka diagram">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M12 9v3M6 15v-3h12v3"/></svg>
       <span>Diagram</span>
-    </a>
-    <a href="#dokumen" aria-label="Lihat sumber dan rujukan">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h10l4 4v14H5V3Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg>
-      <span>Sumber</span>
     </a>
   </nav>
 
@@ -1243,8 +1222,8 @@
       </div>
       <div class="settings-list">
         <div class="setting-row"><div><strong>250 kata dasar</strong><span>Kandungan lengkap tersedia untuk diterokai.</span></div><span aria-hidden="true">📚</span></div>
-        <div class="setting-row"><div><strong>Kaedah belajar</strong><span>Diagram visual sekarang; nota dan kuiz akan datang.</span></div><span aria-hidden="true">✨</span></div>
-        <div class="setting-row"><div><strong>Cadangan hari ini</strong><span>Mulakan dengan kata dasar ق-و-ل dan teroka empat diagramnya.</span></div><span aria-hidden="true">🎯</span></div>
+        <div class="setting-row"><div><strong>3 kaedah belajar</strong><span>Nota, kuiz dan diagram visual.</span></div><span aria-hidden="true">✨</span></div>
+        <div class="setting-row"><div><strong>Cadangan hari ini</strong><span>Mulakan dengan kata dasar ق-و-ل dan jawab kuiz mudah.</span></div><span aria-hidden="true">🎯</span></div>
       </div>
       <a class="btn btn-primary" style="width:100%;margin-top:18px" href="diagram/index.html">Mula Belajar</a>
     </div>
